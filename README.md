@@ -1,12 +1,40 @@
-# 本地素材管理器（Local Asset Manager for macOS）
+<div align="center">
 
-专为 macOS（macOS 14+ / Apple Silicon）打造的原生本地设计、影音与办公素材管理器，基于 **SwiftUI + AppKit + QuickLook + AVKit + CoreText + FSEvents + Spotlight** 开发。完全本地离线运行，**原地索引绝不复制或移动用户的原始文件**。
+<img src="./docs/app-icon.png" width="112" height="112" alt="新媒体本地资源管理器 图标" />
+
+# 新媒体本地资源管理器（Local Asset Manager）
+
+**专为新媒体运营、平面/三维设计师与内容团队打造的 macOS 原生本地素材管理工具**
+
+基于 SwiftUI + AppKit + QuickLook + AVKit + CoreText + FSEvents + Spotlight 构建  
+完全离线运行 · **16 大工作格式自动分类** · **原地索引绝不复制或移动原始文件**
+
+![macOS 14+](https://img.shields.io/badge/macOS-14.0%2B%20(Apple%20Silicon)-0071E3?style=flat-square)
+![Swift](https://img.shields.io/badge/Swift-5.9%2B%20SwiftUI%20%2B%20AppKit-F05138?style=flat-square)
+![Formats](https://img.shields.io/badge/自动分类-16%20大格式-2EA44F?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+
+</div>
+
+---
+
+## 界面预览
+
+### 网格视图：16 大素材自动分类 + 原地索引 + 实时缩略图与详情预览
+<p align="center">
+  <img src="./docs/screenshot-grid.png" alt="新媒体本地资源管理器 - 网格视图与图片详情预览" width="100%" />
+</p>
+
+### 列表视图：清晰属性列 + CoreText 字体免安装实时试写
+<p align="center">
+  <img src="./docs/screenshot-list-font.png" alt="新媒体本地资源管理器 - 列表视图与字体免安装实时预览" width="100%" />
+</p>
 
 ---
 
 ## 核心特性
 
-### 1. 自动识别 16 大常用格式（支持拖动自定义排序与隐藏/恢复）
+### 1. 自动识别 16 大新媒体与设计常用格式（支持拖动排序与隐藏/恢复）
 | 分类 | 支持扩展名 |
 | --- | --- |
 | **图片** | `jpg`, `jpeg`, `png`, `gif`, `webp`, `svg`, `heic`, `heif`, `tif`, `tiff`, `bmp`, `ico`, `raw`, `cr2`, `nef`, `arw` |
@@ -29,7 +57,7 @@
 - 左侧栏分类支持 **按住上下拖动自定义顺序**（持久化保存），也支持右键 **隐藏 / 一键恢复显示** 不常用分类。
 
 ### 2. 独立多素材库 + 严格原地索引
-- 默认提供 **素材库 1**（`~/Documents/工作素材库`）与 **素材库 2**（`~/Documents/工作素材库2`），支持随时新建更多素材库，使用 `⌘1`～`⌘9` 秒切。
+- 默认提供 **素材库 1**（`~/Documents/工作素材库`）与 **素材库 2**（`~/Documents/工作素材库2`），支持按品牌/项目新建多个独立库，使用 `⌘1`～`⌘9` 秒切。
 - **绝不复制或移动原文件**：点击「导入」或直接拖拽本地文件/文件夹进入窗口时，软件仅记录原始磁盘路径；支持跨素材库原地关联与一键清理失效链接。
 - 基于 macOS 原生 **FSEvents** 实时监控关联目录，放入、修改、重命名或删除文件会自动同步刷新。
 
@@ -52,7 +80,7 @@
 ## 安装与使用
 
 ### 方式一：直接下载预编译版本（推荐）
-1. 前往本仓库右侧的 **[Releases](../../releases)** 页面，下载最新的 `素材管理器-macOS-arm64-v1.0.0.zip`。
+1. 前往本仓库右侧的 **[Releases](https://github.com/jijialiang/local-asset-manager/releases)** 页面，下载最新的 `素材管理器-macOS-arm64-v1.0.0.zip`。
 2. 解压后将 `素材管理器.app` 拖入 `/Applications`（应用程序）文件夹即可打开。
    > 注：预编译包使用本地 Ad-hoc 签名，首次打开如遇 macOS 提示“无法验证开发者”，在「系统设置 → 隐私与安全性」中点击「仍要打开」，或在终端执行 `xattr -dr com.apple.quarantine "/Applications/素材管理器.app"` 即可。
 
@@ -60,7 +88,7 @@
 系统要求：macOS 14.0+、Xcode Command Line Tools（Swift 5.9+）。
 
 ```bash
-git clone <本仓库地址>
+git clone https://github.com/jijialiang/local-asset-manager.git
 cd local-asset-manager
 chmod +x build_and_install.sh
 ./build_and_install.sh
@@ -81,6 +109,7 @@ swift run AssetManagerVerify
 local-asset-manager/
 ├── Package.swift
 ├── build_and_install.sh                # 一键 Release 编译、图标生成、签名与安装脚本
+├── docs/                               # README 应用图标与高清界面截图
 ├── scripts/
 │   └── generate_icon.swift             # 自动生成多分辨率 macOS AppIcon
 └── Sources/
